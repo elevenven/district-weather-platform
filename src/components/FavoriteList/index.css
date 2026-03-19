@@ -1,0 +1,91 @@
+/* ===== 收藏卡片 ===== */
+.favorite-card {
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+}
+
+.favorite-card .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  min-height: auto;
+  padding: 18px 20px 12px;
+}
+
+.favorite-card .ant-card-head-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e2e8f0 !important;
+  letter-spacing: -0.01em;
+}
+
+.favorite-card .ant-card-body {
+  padding: 8px 8px 12px;
+}
+
+/* 空状态 */
+.favorite-empty {
+  padding: 28px 12px;
+}
+
+.favorite-empty .ant-empty-image svg {
+  fill: #475569;
+}
+
+.favorite-empty .ant-empty-description {
+  font-size: 13px;
+  color: #64748b !important;
+  line-height: 1.7;
+}
+
+/* 列表项 */
+.favorite-item {
+  cursor: pointer;
+  padding: 10px 14px !important;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  border-radius: 10px;
+  margin: 2px 4px;
+}
+
+.favorite-item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.favorite-item-active {
+  background-color: rgba(96, 165, 250, 0.1) !important;
+  box-shadow: inset 3px 0 0 #60a5fa;
+}
+
+.favorite-item-icon {
+  color: #60a5fa;
+  font-size: 15px;
+}
+
+.favorite-item .ant-list-item-meta-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 0 !important;
+  color: #e2e8f0 !important;
+}
+
+.favorite-item .ant-list-item-meta-description {
+  font-size: 12px;
+  color: #64748b !important;
+}
+
+/* 删除按钮 */
+.favorite-delete-btn {
+  color: #475569 !important;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.favorite-item:hover .favorite-delete-btn {
+  opacity: 1;
+}
+
+.favorite-delete-btn:hover {
+  color: #f87171 !important;
+}

@@ -1,0 +1,32 @@
+/* ===== API 日志触发按钮 ===== */
+.api-log-trigger {
+  color: #64748b !important;
+  transition: color 0.2s;
+}
+
+.api-log-trigger:hover {
+  color: #60a5fa !important;
+}
+
+/* 日志 URL */
+.log-url {
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 13px;
+  color: #60a5fa;
+}
+
+/* 日志参数 */
+.log-params {
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* 错误行 */
+.log-row-error {
+  background-color: rgba(248, 113, 113, 0.06) !important;
+}
+
+.log-row-error:hover > td {
+  background-color: rgba(248, 113, 113, 0.1) !important;
+}

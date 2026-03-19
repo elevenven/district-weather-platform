@@ -1,0 +1,52 @@
+/* ===== 地区选择器 ===== */
+.region-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.region-selector-icon {
+  font-size: 16px;
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.1);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  border: 1px solid rgba(96, 165, 250, 0.12);
+  flex-shrink: 0;
+}
+
+.region-selector .ant-cascader {
+  flex: 1;
+}
+
+/* cascader 深色适配 */
+.region-selector .ant-select-selector {
+  border-radius: 9px !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+  height: 38px !important;
+}
+
+.region-selector .ant-select-selector:hover {
+  border-color: rgba(96, 165, 250, 0.25) !important;
+}
+
+.region-selector .ant-select-focused .ant-select-selector {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.12) !important;
+}
+
+.region-selector .ant-select-selection-placeholder {
+  color: #475569 !important;
+}
+
+.region-selector .ant-select-selection-item {
+  color: #e2e8f0 !important;
+}

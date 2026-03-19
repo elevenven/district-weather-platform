@@ -1,0 +1,257 @@
+/* ===== 天气主卡片 ===== */
+.weather-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.2),
+    0 0 40px rgba(96, 165, 250, 0.06);
+  animation: cardFadeIn 0.6s ease-out;
+}
+
+/* 卡片内部渐变装饰 */
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.weather-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -15%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.05), transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 内布局 */
+.weather-card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 40px;
+}
+
+/* 左侧 */
+.weather-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weather-card-location h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+}
+
+.weather-card-region {
+  font-size: 13px;
+  color: #64748b;
+  display: block;
+  margin-top: 2px;
+}
+
+.weather-card-temp-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.weather-card-icon {
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 4px 16px rgba(96, 165, 250, 0.3));
+  animation: iconFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.weather-card-temp {
+  display: flex;
+  align-items: flex-start;
+}
+
+.weather-card-temp-value {
+  font-size: 80px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+  text-shadow: 0 2px 30px rgba(96, 165, 250, 0.2);
+}
+
+.weather-card-temp-unit {
+  font-size: 24px;
+  margin-top: 12px;
+  color: #64748b;
+  font-weight: 300;
+}
+
+.weather-card-condition {
+  font-size: 16px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.weather-card-update-time {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 4px;
+}
+
+/* 右侧详情 */
+.weather-card-right {
+  display: flex;
+  align-items: center;
+}
+
+.weather-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.weather-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  min-width: 150px;
+  transition: all 0.25s;
+}
+
+.weather-detail-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.detail-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 加载状态 */
+.weather-card-loading .ant-skeleton .ant-skeleton-content .ant-skeleton-title,
+.weather-card-loading .ant-skeleton .ant-skeleton-content .ant-skeleton-paragraph > li {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* 错误状态 */
+.weather-card .ant-result-title {
+  color: #f1f5f9 !important;
+}
+
+.weather-card .ant-result-subtitle {
+  color: #94a3b8 !important;
+}
+
+.weather-card .ant-result .ant-btn-primary {
+  background: rgba(96, 165, 250, 0.2) !important;
+  border: 1px solid rgba(96, 165, 250, 0.3) !important;
+  color: #f1f5f9 !important;
+  backdrop-filter: blur(10px);
+  box-shadow: none !important;
+}
+
+.weather-card .ant-result .ant-btn-primary:hover {
+  background: rgba(96, 165, 250, 0.3) !important;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 767px) {
+  .weather-card {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .weather-card-inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .weather-card-temp-value {
+    font-size: 60px;
+  }
+
+  .weather-card-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .weather-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .weather-detail-item {
+    min-width: auto;
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-card-icon {
+    animation: none;
+  }
+  .weather-card {
+    animation: none;
+  }
+}

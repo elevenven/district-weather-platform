@@ -1,0 +1,206 @@
+/* ===== 动态天气背景 ===== */
+.weather-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #0a0e27 0%,
+    #0f1b3d 25%,
+    #162454 50%,
+    #1a1347 75%,
+    #0d0b1f 100%
+  );
+  background-size: 100% 200%;
+  animation: sky-gradient 20s ease-in-out infinite alternate;
+}
+
+@keyframes sky-gradient {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+/* ===== 星星 ===== */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+.stars-sm {
+  background-image:
+    radial-gradient(1px 1px at 50px 80px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 150px 200px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 250px 50px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 400px 150px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 500px 300px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 600px 100px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 700px 250px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 800px 180px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 900px 350px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 1000px 50px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 100px 400px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 300px 350px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 550px 420px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 750px 480px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 1100px 320px, rgba(255,255,255,0.4), transparent);
+  background-size: 1200px 500px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.stars-md {
+  background-image:
+    radial-gradient(1.5px 1.5px at 120px 120px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 320px 280px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 520px 180px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 720px 60px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 920px 240px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 200px 480px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1.5px 1.5px at 450px 380px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 680px 440px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 880px 500px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 1050px 160px, rgba(255,255,255,0.7), transparent);
+  background-size: 1200px 600px;
+  animation: twinkle 6s ease-in-out infinite alternate-reverse;
+}
+
+.stars-lg {
+  background-image:
+    radial-gradient(2px 2px at 80px 300px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 380px 100px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 680px 350px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 980px 200px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 1150px 450px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2.5px 2.5px at 500px 500px, rgba(200,220,255,0.9), transparent);
+  background-size: 1200px 600px;
+  animation: twinkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+/* ===== 流星 ===== */
+.meteors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.meteor {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), transparent);
+  border-radius: 100px;
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+
+.meteor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px rgba(180,200,255,0.6);
+}
+
+.meteor-1 {
+  top: 5%;
+  left: 35%;
+  animation: shooting-star 4s ease-in infinite 1s;
+}
+
+.meteor-2 {
+  top: 12%;
+  left: 65%;
+  animation: shooting-star 5s ease-in infinite 3.5s;
+  height: 60px;
+}
+
+.meteor-3 {
+  top: 8%;
+  left: 80%;
+  animation: shooting-star 6s ease-in infinite 6s;
+  height: 100px;
+}
+
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(-45deg) translate(0, 0);
+  }
+  5% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0;
+    transform: rotate(-45deg) translate(300px, 300px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ===== 极光光斑 ===== */
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.aurora-1 {
+  width: 600px;
+  height: 300px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  top: -5%;
+  left: 20%;
+  animation: aurora-drift 15s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+  width: 500px;
+  height: 250px;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  top: 30%;
+  right: -10%;
+  animation: aurora-drift 18s ease-in-out infinite alternate-reverse;
+  opacity: 0.15;
+}
+
+.aurora-3 {
+  width: 400px;
+  height: 200px;
+  background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+  bottom: 10%;
+  left: -5%;
+  animation: aurora-drift 20s ease-in-out infinite alternate;
+  opacity: 0.12;
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+  100% { transform: translate(15px, -10px) scale(1.02); }
+}
+
+/* ===== 减少动画偏好 ===== */
+@media (prefers-reduced-motion: reduce) {
+  .stars, .meteor, .aurora {
+    animation: none !important;
+  }
+  .weather-bg {
+    animation: none !important;
+  }
+}

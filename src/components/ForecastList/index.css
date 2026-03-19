@@ -1,0 +1,149 @@
+/* ===== 预报卡片 ===== */
+.forecast-card {
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  animation: cardFadeIn 0.6s ease-out 0.1s backwards;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.forecast-card .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 20px 28px 14px;
+  min-height: auto;
+}
+
+.forecast-card .ant-card-head-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e2e8f0 !important;
+  letter-spacing: -0.01em;
+}
+
+.forecast-card .ant-card-body {
+  padding: 8px 20px 16px;
+}
+
+/* 列表 */
+.forecast-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.forecast-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px;
+  border-radius: 10px;
+  transition: background-color 0.2s;
+  cursor: default;
+}
+
+.forecast-item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.forecast-item + .forecast-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.forecast-item:hover + .forecast-item {
+  border-top-color: transparent;
+}
+
+/* 日期 */
+.forecast-date {
+  width: 90px;
+  font-size: 14px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+/* 图标 + 天气文字 */
+.forecast-icon-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.forecast-icon {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.2s;
+  filter: drop-shadow(0 2px 8px rgba(96, 165, 250, 0.2));
+}
+
+.forecast-item:hover .forecast-icon {
+  transform: scale(1.15);
+}
+
+.forecast-text {
+  font-size: 14px;
+  color: #e2e8f0;
+  min-width: 48px;
+  font-weight: 500;
+}
+
+/* 温度 */
+.forecast-temp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 90px;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-temp-high {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.forecast-temp-divider {
+  color: #475569;
+  font-size: 13px;
+}
+
+.forecast-temp-low {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* 响应式 */
+@media (max-width: 767px) {
+  .forecast-card .ant-card-body {
+    padding: 4px 12px 12px;
+  }
+
+  .forecast-item {
+    padding: 12px 8px;
+  }
+
+  .forecast-date {
+    width: 72px;
+    font-size: 13px;
+  }
+
+  .forecast-temp {
+    width: 72px;
+  }
+}
